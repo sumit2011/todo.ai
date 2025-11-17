@@ -1,0 +1,91 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gradient Definitions -->
+  <defs>
+    <!-- Main Background Gradient -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ec4899;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6366f1;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- AI Sparkle Gradient -->
+    <linearGradient id="sparkleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Glow Effect -->
+    <radialGradient id="glowGradient" cx="50%" cy="50%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Background with rounded corners -->
+  <rect width="512" height="512" rx="115" fill="url(#bgGradient)"/>
+  
+  <!-- Glow Effect -->
+  <circle cx="256" cy="180" r="150" fill="url(#glowGradient)"/>
+  
+  <!-- AI Sparkle (Top Left) -->
+  <g transform="translate(140, 100)">
+    <path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="url(#sparkleGradient)" opacity="0.9">
+      <animateTransform attributeName="transform" type="rotate" from="0 20 20" to="360 20 20" dur="4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  
+  <!-- AI Sparkle (Top Right) -->
+  <g transform="translate(350, 120)">
+    <path d="M15 0 L18 12 L30 15 L18 18 L15 30 L12 18 L0 15 L12 12 Z" fill="#fbbf24" opacity="0.8">
+      <animateTransform attributeName="transform" type="rotate" from="0 15 15" to="360 15 15" dur="3s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  
+  <!-- Main Checklist Card -->
+  <rect x="120" y="180" width="272" height="240" rx="30" fill="white" opacity="0.95"/>
+  
+  <!-- Checkmark Items -->
+  <!-- Item 1 - Completed -->
+  <circle cx="155" cy="220" r="18" fill="#10b981" opacity="0.9"/>
+  <path d="M148 220 L153 225 L162 216" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="185" y="212" width="170" height="16" rx="8" fill="#e5e7eb"/>
+  
+  <!-- Item 2 - Completed -->
+  <circle cx="155" cy="270" r="18" fill="#10b981" opacity="0.9"/>
+  <path d="M148 270 L153 275 L162 266" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="185" y="262" width="140" height="16" rx="8" fill="#e5e7eb"/>
+  
+  <!-- Item 3 - Active with AI glow -->
+  <circle cx="155" cy="320" r="18" fill="none" stroke="#8b5cf6" stroke-width="3" opacity="0.9"/>
+  <rect x="185" y="312" width="160" height="16" rx="8" fill="#c7d2fe"/>
+  
+  <!-- Item 4 - Pending -->
+  <circle cx="155" cy="370" r="18" fill="none" stroke="#d1d5db" stroke-width="3" opacity="0.7"/>
+  <rect x="185" y="362" width="120" height="16" rx="8" fill="#f3f4f6"/>
+  
+  <!-- AI Brain Icon (Bottom) -->
+  <g transform="translate(220, 360)">
+    <!-- Brain outline -->
+    <path d="M36 10 C36 4.5 31.5 0 26 0 C23 0 20.5 1.5 19 3.5 C17.5 1.5 15 0 12 0 C6.5 0 2 4.5 2 10 C2 12 2.5 13.8 3.5 15.3 C1.5 17 0 19.5 0 22.5 C0 27.5 4 31.5 9 31.5 C10.5 31.5 12 31 13.2 30.2 C14.5 33 17.5 35 21 35 C24.5 35 27.5 33 28.8 30.2 C30 31 31.5 31.5 33 31.5 C38 31.5 42 27.5 42 22.5 C42 19.5 40.5 17 38.5 15.3 C39.5 13.8 40 12 40 10 Z" 
+          fill="none" stroke="url(#sparkleGradient)" stroke-width="2.5" opacity="0.9"/>
+    
+    <!-- Neural connections -->
+    <circle cx="15" cy="12" r="2" fill="#fbbf24"/>
+    <circle cx="27" cy="12" r="2" fill="#fbbf24"/>
+    <circle cx="21" cy="18" r="2" fill="#fbbf24"/>
+    <circle cx="12" cy="22" r="2" fill="#fbbf24"/>
+    <circle cx="30" cy="22" r="2" fill="#fbbf24"/>
+    
+    <line x1="15" y1="12" x2="21" y2="18" stroke="#fbbf24" stroke-width="1.5" opacity="0.6"/>
+    <line x1="27" y1="12" x2="21" y2="18" stroke="#fbbf24" stroke-width="1.5" opacity="0.6"/>
+    <line x1="21" y1="18" x2="12" y2="22" stroke="#fbbf24" stroke-width="1.5" opacity="0.6"/>
+    <line x1="21" y1="18" x2="30" y2="22" stroke="#fbbf24" stroke-width="1.5" opacity="0.6"/>
+  </g>
+  
+  <!-- Small Sparkles (Bottom Right) -->
+  <g transform="translate(370, 380)">
+    <path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z" fill="white" opacity="0.7">
+      <animateTransform attributeName="transform" type="rotate" from="0 10 10" to="360 10 10" dur="5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>

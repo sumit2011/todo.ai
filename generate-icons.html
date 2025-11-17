@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Generator</title>
+</head>
+<body>
+    <h1>Icon Generator for PWA</h1>
+    <p>Open browser console and follow instructions</p>
+    <canvas id="canvas" style="border: 1px solid black;"></canvas>
+    
+    <script>
+        const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        
+        function generateIcon(size) {
+            const canvas = document.getElementById('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#6366f1');
+            gradient.addColorStop(1, '#4f46e5');
+            
+            // Draw rounded rectangle background
+            const radius = size * 0.225;
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, radius);
+            ctx.fill();
+            
+            // Draw checkmark circle
+            const circleY = size * 0.39;
+            const circleRadius = size * 0.156;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.beginPath();
+            ctx.arc(size / 2, circleY, circleRadius, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Draw checkmark
+            ctx.strokeStyle = '#4f46e5';
+            ctx.lineWidth = size * 0.031;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(size * 0.441, circleY);
+            ctx.lineTo(size * 0.480, circleY + size * 0.039);
+            ctx.lineTo(size * 0.559, circleY - size * 0.039);
+            ctx.stroke();
+            
+            // Draw list lines
+            const lineY1 = size * 0.605;
+            const lineY2 = size * 0.703;
+            const lineY3 = size * 0.801;
+            const lineX = size * 0.273;
+            const lineHeight = size * 0.039;
+            
+            // Line 1
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.beginPath();
+            ctx.roundRect(lineX, lineY1, size * 0.453, lineHeight, lineHeight / 2);
+            ctx.fill();
+            
+            // Line 2
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.beginPath();
+            ctx.roundRect(lineX, lineY2, size * 0.352, lineHeight, lineHeight / 2);
+            ctx.fill();
+            
+            // Line 3
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.beginPath();
+            ctx.roundRect(lineX, lineY3, size * 0.391, lineHeight, lineHeight / 2);
+            ctx.fill();
+            
+            // Download
+            canvas.toBlob((blob) => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `icon-${size}x${size}.png`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+        
+        console.log('To generate all icons, run: generateAllIcons()');
+        console.log('To generate a single icon, run: generateIcon(SIZE) where SIZE is 72, 96, 128, 144, 152, 192, 384, or 512');
+        
+        function generateAllIcons() {
+            let index = 0;
+            const interval = setInterval(() => {
+                if (index < sizes.length) {
+                    generateIcon(sizes[index]);
+                    console.log(`Generated ${sizes[index]}x${sizes[index]} icon`);
+                    index++;
+                } else {
+                    clearInterval(interval);
+                    console.log('All icons generated!');
+                }
+            }, 500);
+        }
+        
+        // Make functions available globally
+        window.generateIcon = generateIcon;
+        window.generateAllIcons = generateAllIcons;
+    </script>
+</body>
+</html>
